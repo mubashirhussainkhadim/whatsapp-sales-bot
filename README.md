@@ -57,3 +57,15 @@ If `TWILIO_AUTH_TOKEN` is not set, request signature verification is skipped for
 pytest
 ```
 
+## My services
+
+I'm **Mubashir Hussain**, a forward deployed engineer in Lahore, working remotely with businesses worldwide. I build:
+
+- **AI agents and chatbots** that answer customers, quote jobs and book appointments from your real data, with a person approving anything sensitive
+- **WhatsApp Business API** setups: shared inbox, approved templates and an AI assistant
+- **MCP servers and connectors**, so Claude, ChatGPT and other assistants can use your data safely
+- **API and CRM/ERP integrations**, so data moves between your systems by itself
+- **AI workflow automation** for documents, follow-ups and lead routing
+- **Custom web apps**: booking systems, dashboards, customer portals and business websites
+
+[Book a free call](https://mubashirhussain.com/book) · [Services and prices](https://mubashirhussain.com/services) · [Work](https://mubashirhussain.com/projects) · [hello@mubashirhussain.com](mailto:hello@mubashirhussain.com)
