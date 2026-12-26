@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>{{ customer.name or customer.phone }}</h2>
+      <p class="muted">{{ customer.phone }}</p>
+    </div>
+    {% if customer.is_new %}
+      <span class="badge badge-warm">new customer</span>
+    {% endif %}
+  </div>
+
+  <div class="card-grid compact-grid">
+    <article class="mini-card">
+      <p class="label">Orders</p>
+      <div class="stat-sm">{{ customer.total_orders }}</div>
+    </article>
+    <article class="mini-card">
+      <p class="label">Spent</p>
+      <div class="stat-sm">{{ format_currency(customer.total_spent, settings.currency_label) }}</div>
+    </article>
+    <article class="mini-card">
+      <p class="label">Preferences</p>
+      <div class="stat-sm">{{ customer.preferences | length }}</div>
+    </article>
+  </div>
+</section>
+
+<section class="section-grid">
+  <article class="card">
+    <h3>Notes</h3>
+    <form method="post" action="/admin/customers/{{ customer.phone }}/notes">
+      <label>
+        <textarea name="notes">{{ customer.notes }}</textarea>
+      </label>
+      <div class="form-actions">
+        <button class="button" type="submit">Save Notes</button>
+      </div>
+    </form>
+  </article>
+
+  <article class="card">
+    <h3>Wishlist</h3>
+    {% if wishlist %}
+      <div class="stack">
+        {% for item in wishlist %}
+          <div class="list-item">
+            <div>
+              <strong>{{ item.product_name }}</strong>
+              <p class="muted">{{ item.product_id }}</p>
+            </div>
+            <span class="badge">{{ item.notes or "saved" }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No active wishlist items.</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="section-grid">
+  <article class="card">
+    <h3>Purchase History</h3>
+    {% if customer.purchase_history %}
+      <div class="stack">
+        {% for item in customer.purchase_history %}
+          <div class="list-item">
+            <div>
+              <strong>{{ item.product }}</strong>
+              <p class="muted">{{ item.date }} - {{ item.status }}</p>
+            </div>
+            <span class="badge">{{ format_currency(item.amount, settings.currency_label) }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No purchase history on file.</p>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <h3>Memory Updates</h3>
+    {% if memory_updates %}
+      <div class="stack">
+        {% for update in memory_updates %}
+          <details class="details-card">
+            <summary>
+              <span>{{ update.created_at }}</span>
+              <span class="badge badge-warm">{{ update.sentiment }}</span>
+            </summary>
+            <pre>{{ json_dumps(update.payload) }}</pre>
+          </details>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No memory updates yet.</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="card">
+  <h3>Conversation History</h3>
+  {% if conversations %}
+    <div class="stack">
+      {% for item in conversations %}
+        <div class="message message-{{ item.direction }}">
+          <div class="message-meta">
+            <span class="badge">{{ item.direction }}</span>
+            <span class="muted">{{ item.created_at }}</span>
+          </div>
+          <p>{{ item.body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No conversation history yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

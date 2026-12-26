@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Escalations</h2>
+      <p class="muted">Issues that need a human teammate.</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    {% for item in escalations %}
+      <article class="order-card">
+        <div class="section-head">
+          <div>
+            <strong>{{ item.customer_phone }}</strong>
+            <p class="muted">{{ item.created_at }}</p>
+            <p class="muted">{{ item.reason }}</p>
+          </div>
+          <span class="badge badge-danger">{{ item.status }}</span>
+        </div>
+        <details class="details-card">
+          <summary>Payload</summary>
+          <pre>{{ json_dumps(item.payload) }}</pre>
+        </details>
+        {% if item.status == "open" %}
+          <form method="post" action="/admin/escalations/{{ item.id }}/resolve">
+            <button class="button" type="submit">Mark Resolved</button>
+          </form>
+        {% endif %}
+      </article>
+    {% endfor %}
+    {% if not escalations %}
+      <p class="muted">No escalation records yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

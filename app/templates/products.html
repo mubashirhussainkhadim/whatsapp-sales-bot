@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Products</h2>
+      <p class="muted">Manage clothing and electronics inventory.</p>
+    </div>
+    <a class="button" href="/admin/products/new">New Product</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Sizes</th>
+          <th>Colors</th>
+          <th>Stock</th>
+          <th>Tags</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr class="{% if product.stock_qty <= 2 %}row-alert{% endif %}">
+            <td><code>{{ product.id }}</code></td>
+            <td>
+              <strong>{{ product.name }}</strong>
+              <p class="muted">{{ product.description }}</p>
+            </td>
+            <td><span class="badge">{{ product.category }}</span></td>
+            <td>{{ format_currency(product.price, currency_label) }}</td>
+            <td>{{ product.sizes | join(", ") or "-" }}</td>
+            <td>{{ product.colors | join(", ") or "-" }}</td>
+            <td>{{ product.stock_qty }}</td>
+            <td>{{ product.tags | join(", ") or "-" }}</td>
+            <td>
+              <div class="actions">
+                <a class="text-link" href="/admin/products/{{ product.id }}/edit">Edit</a>
+                <form method="post" action="/admin/products/{{ product.id }}/delete" onsubmit="return confirm('Delete this product?');">
+                  <button class="link-button danger" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

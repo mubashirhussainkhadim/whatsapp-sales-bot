@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>{% if mode == "edit" %}Edit Product{% else %}New Product{% endif %}</h2>
+      <p class="muted">Use commas or new lines for sizes, colors, and tags.</p>
+    </div>
+  </div>
+
+  <form class="form-grid form-card" method="post" action="{% if mode == 'edit' %}/admin/products/{{ product.id }}/edit{% else %}/admin/products/new{% endif %}">
+    <label>
+      <span>Product ID</span>
+      <input type="text" name="id" value="{{ product.id }}" {% if mode == "edit" %}readonly{% endif %}>
+    </label>
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" value="{{ product.name }}">
+    </label>
+    <label>
+      <span>Category</span>
+      <select name="category">
+        <option value="clothing" {% if product.category == "clothing" %}selected{% endif %}>clothing</option>
+        <option value="electronics" {% if product.category == "electronics" %}selected{% endif %}>electronics</option>
+      </select>
+    </label>
+    <label>
+      <span>Price</span>
+      <input type="number" min="0" name="price" value="{{ product.price }}">
+    </label>
+    <label>
+      <span>Sizes</span>
+      <textarea name="sizes">{{ product.sizes }}</textarea>
+    </label>
+    <label>
+      <span>Colors</span>
+      <textarea name="colors">{{ product.colors }}</textarea>
+    </label>
+    <label>
+      <span>Stock Qty</span>
+      <input type="number" min="0" name="stock_qty" value="{{ product.stock_qty }}">
+    </label>
+    <label class="wide">
+      <span>Description</span>
+      <textarea name="description">{{ product.description }}</textarea>
+    </label>
+    <label class="wide">
+      <span>Tags</span>
+      <textarea name="tags">{{ product.tags }}</textarea>
+    </label>
+    <div class="form-actions wide">
+      <button class="button" type="submit">Save</button>
+      <a class="secondary-button" href="/admin/products">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
+

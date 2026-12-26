@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Memory Updates</h2>
+      <p class="muted">The raw hidden memory blocks parsed from assistant replies.</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    {% for update in updates %}
+      <article class="order-card">
+        <div class="section-head">
+          <div>
+            <strong>{{ update.customer_phone }}</strong>
+            <p class="muted">{{ update.created_at }}</p>
+          </div>
+          <span class="badge badge-warm">{{ update.sentiment }}</span>
+        </div>
+        <details class="details-card">
+          <summary>Payload</summary>
+          <pre>{{ json_dumps(update.payload) }}</pre>
+        </details>
+      </article>
+    {% endfor %}
+    {% if not updates %}
+      <p class="muted">No memory updates yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

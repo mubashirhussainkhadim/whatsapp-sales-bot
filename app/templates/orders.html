@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Orders</h2>
+      <p class="muted">Order intents captured from the bot.</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    {% for order in orders %}
+      <article class="order-card">
+        <div class="section-head">
+          <div>
+            <strong>{{ order.customer_phone }}</strong>
+            <p class="muted">{{ order.created_at }}</p>
+          </div>
+          <span class="badge badge-warm">{{ order.status }}</span>
+        </div>
+        <div class="order-items">
+          {% for item in order.payload["items"] %}
+            <div class="list-item flat">
+              <div>
+                <strong>{{ item.product_name }}</strong>
+                <p class="muted">
+                  {% if item.size %}Size {{ item.size }}{% endif %}
+                  {% if item.color %}{% if item.size %} / {% endif %}{{ item.color }}{% endif %}
+                  {% if item.qty %} x {{ item.qty }}{% endif %}
+                </p>
+              </div>
+              <span class="badge">{{ format_currency(item.unit_price, currency_label) }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="order-foot">
+          <p><strong>Total:</strong> {{ format_currency(order.payload["total"], currency_label) }}</p>
+          <p><strong>Payment:</strong> {{ order.payload["payment_method"] or "-" }}</p>
+          <p><strong>Address:</strong> {{ order.payload["delivery_address"] or "-" }}</p>
+          <p><strong>Notes:</strong> {{ order.payload["special_notes"] or "-" }}</p>
+        </div>
+      </article>
+    {% endfor %}
+    {% if not orders %}
+      <p class="muted">No order intents yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

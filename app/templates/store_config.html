@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Store Config</h2>
+      <p class="muted">These settings are injected into the bot context on every reply.</p>
+    </div>
+  </div>
+
+  <form class="form-grid form-card" method="post" action="/admin/store-config">
+    <label>
+      <span>Store Name</span>
+      <input type="text" name="store_name" value="{{ store.store_name }}">
+    </label>
+    <label>
+      <span>Store Hours</span>
+      <input type="text" name="store_hours" value="{{ store.store_hours }}">
+    </label>
+    <label class="wide">
+      <span>Return Policy</span>
+      <textarea name="return_policy">{{ store.return_policy }}</textarea>
+    </label>
+    <label>
+      <span>Currency Label</span>
+      <input type="text" name="currency_label" value="{{ store.currency_label }}">
+    </label>
+    <label>
+      <span>Support Phone</span>
+      <input type="text" name="support_phone" value="{{ store.support_phone }}">
+    </label>
+    <label class="wide">
+      <span>Payment Methods</span>
+      <textarea name="payment_methods">{{ store.payment_methods }}</textarea>
+    </label>
+    <label class="wide">
+      <span>Delivery Areas</span>
+      <textarea name="delivery_areas">{{ store.delivery_areas }}</textarea>
+    </label>
+    <label class="wide">
+      <span>Promotions</span>
+      <textarea name="promotions">{{ store.promotions }}</textarea>
+    </label>
+    <div class="form-actions wide">
+      <button class="button" type="submit">Save Config</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+

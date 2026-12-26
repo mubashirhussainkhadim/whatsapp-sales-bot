@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Customers</h2>
+      <p class="muted">Customer memory, spend, and recent activity.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Last Seen</th>
+          <th>Orders</th>
+          <th>Spent</th>
+          <th>Preferences</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for customer in customers %}
+          <tr>
+            <td>
+              <a class="text-link" href="/admin/customers/{{ customer.phone }}">
+                {{ customer.name or customer.phone }}
+              </a>
+              {% if customer.is_new %}
+                <span class="badge badge-warm">new</span>
+              {% endif %}
+            </td>
+            <td><code>{{ customer.phone }}</code></td>
+            <td>{{ customer.last_seen or "-" }}</td>
+            <td>{{ customer.total_orders }}</td>
+            <td>{{ format_currency(customer.total_spent, currency_label) }}</td>
+            <td>{{ customer.preferences | join(", ") or "-" }}</td>
+            <td>{{ customer.notes[:80] ~ ("..." if customer.notes|length > 80 else "") }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

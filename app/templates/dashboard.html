@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card-grid">
+  <article class="card stat-card">
+    <p class="label">Customers</p>
+    <div class="stat">{{ stats.customers }}</div>
+  </article>
+  <article class="card stat-card">
+    <p class="label">Products</p>
+    <div class="stat">{{ stats.products }}</div>
+    <p class="muted">{{ stats.available_products }} available now</p>
+  </article>
+  <article class="card stat-card">
+    <p class="label">Pending Orders</p>
+    <div class="stat">{{ stats.pending_orders }}</div>
+  </article>
+  <article class="card stat-card">
+    <p class="label">Open Escalations</p>
+    <div class="stat">{{ stats.open_escalations }}</div>
+  </article>
+  <article class="card stat-card">
+    <p class="label">Memory Updates</p>
+    <div class="stat">{{ stats.memory_updates }}</div>
+  </article>
+</section>
+
+<section class="section-grid">
+  <article class="card">
+    <div class="section-head">
+      <h2>Recent Orders</h2>
+      <a class="text-link" href="/admin/orders">View all</a>
+    </div>
+    {% if recent_orders %}
+      <div class="stack">
+        {% for order in recent_orders %}
+          <div class="list-item">
+            <div>
+              <strong>{{ order.customer_phone }}</strong>
+              <p class="muted">{{ order.created_at }}</p>
+              <p>{{ order.payload["items"] | length }} item(s)</p>
+            </div>
+            <span class="badge badge-warm">{{ order.status }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No orders yet.</p>
+    {% endif %}
+  </article>
+
+  <article class="card">
+    <div class="section-head">
+      <h2>Open Escalations</h2>
+      <a class="text-link" href="/admin/escalations">View all</a>
+    </div>
+    {% if recent_escalations %}
+      <div class="stack">
+        {% for item in recent_escalations %}
+          <div class="list-item">
+            <div>
+              <strong>{{ item.customer_phone }}</strong>
+              <p class="muted">{{ item.reason }}</p>
+              <p class="muted">{{ item.created_at }}</p>
+            </div>
+            <span class="badge badge-danger">{{ item.status }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No escalations right now.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
